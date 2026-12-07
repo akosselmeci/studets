@@ -57,25 +57,77 @@ const DATA = [
 function generateStudents(): array
 {
     $students = [];
-    foreach(DATA['classes'] as $class){
-        $numberofstudents= random_int(10,15);
-        for ($i = 1; $i< $numberofstudents;$i++)
+
+    foreach (DATA['classes'] as $class)
+    {
+        $numberOfStudents = random_int(10, 15);
+
+        $students[$class] = [];
+
+        for ($i = 0; $i < $numberOfStudents; $i++)
         {
-            $isBoy = (bool) random_int(0,1);            
-            if ($isBoy){
-                $firstname = DATA['firstnames']['men'][array_rand(DATA['firstnames']['men'])];
+            $isBoy = (bool)random_int(0, 1);
+
+            if ($isBoy)
+            {
+                $firstname =
+                    DATA['firstnames']['men']
+                    [array_rand(DATA['firstnames']['men'])];
             }
-            else{
-                $firstname = DATA['firstnames']['women'][array_rand(DATA['firstnames']['women'])];
+            else
+            {
+                $firstname =
+                    DATA['firstnames']['women']
+                    [array_rand(DATA['firstnames']['women'])];
             }
-            $lastname = DATA['lastnames'][array_rand(DATA['lastnames'])];
+
+            $lastname =
+                DATA['lastnames']
+                [array_rand(DATA['lastnames'])];
+
+            $countSubjects = random_int(5, 8);
+
+            $selectedSubjects =
+                array_rand(
+                    array_flip(DATA['subjects']),
+                    $countSubjects
+                );
+
+            $subjects = [];
+
+            foreach ((array)$selectedSubjects as $subject)
+            {
+                $gradeCount = random_int(3, 8);
+
+                for ($j = 0; $j < $gradeCount; $j++)
+                {
+                    $subjects[$subject][] =
+                        random_int(1, 5);
+                }
+            }
+
+            $total = 0;
+            $count = 0;
+
+            foreach ($subjects as $grades)
+            {
+                $total += array_sum($grades);
+                $count += count($grades);
+            }
+
+            $average =
+                round($total / $count, 2);
+
+            $students[$class][] = [
+                'lastname' => $lastname,
+                'firstname' => $firstname,
+                'class' => $class,
+                'isBoy' => $isBoy,
+                'subjects' => $subjects,
+                'average' => $average
+            ];
         }
-        $students[$class]=[
-            'lastname'=> $lastname,
-            'firstname' => $firstname,
-            'class' => $class,
-            'isBoy' => $isBoy
-        ];
     }
+
     return $students;
 }

@@ -1,29 +1,68 @@
 <?php
+
 require 'classroom-data.php';
+
 $students = generateStudents();
+
+file_put_contents(
+    'students.json',
+    json_encode(
+        $students,
+        JSON_UNESCAPED_UNICODE
+    )
+);
+
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Iskolai nyilvántartás</title>
 </head>
+
 <body>
-    ?>
+
     <select id="cass">
-        <option value="">Válasz osztályt</option>
-        <?php foreach(array_keys($students)as $class):?>
-            <option value=<?="$class"?>>
-            <?=$class?>
+
+        <option value="">
+            Válassz osztályt
+        </option>
+
+        <?php foreach(array_keys($students) as $class): ?>
+
+            <option value="<?= htmlspecialchars($class) ?>">
+                <?= $class ?>
             </option>
+
         <?php endforeach; ?>
+
     </select>
-    <button onclick="showAll()">Teljes iskolanévsor</button>
-    <button onclick="showClass()">Kiválasztott osztály</button>
+
+    <button id="all">
+        Teljes iskolanévsor
+    </button>
+
+    <button id="selected">
+        Kiválasztott osztály
+    </button>
+
+    <hr>
+
     <div id="result"></div>
+
+    <hr>
+
+    <div id="details"></div>
+
+    <hr>
+
+    <h2>Iskolai statisztika</h2>
+
+    <div id="stats"></div>
+
     <script src="script.js"></script>
+
 </body>
 </html>
-
